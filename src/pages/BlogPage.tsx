@@ -7,6 +7,8 @@ import { Layout } from '@/components/Layout';
 import { PageHero } from '@/components/PageHero';
 import { Input } from '@/components/ui/input';
 import { supabase } from '@/integrations/supabase/client';
+import { FEATURES } from '@/config/features';
+import { staticBlogPosts } from '@/data/staticContent';
 
 interface PublicBlogPost {
   id: string;
@@ -31,6 +33,7 @@ const BlogPage = () => {
   const { data: posts, isLoading } = useQuery({
     queryKey: ['public-blog-posts'],
     queryFn: async () => {
+      if (FEATURES.staticMode) return staticBlogPosts as PublicBlogPost[];
       const { data, error } = await supabase
         .from('blog_posts')
         .select('id, title, slug, excerpt, hero_image_url, author_name, read_time_minutes, published_at, created_at')
@@ -61,9 +64,9 @@ const BlogPage = () => {
         breadcrumbs={[{ label: 'Blog' }]}
       />
 
-      <section className="section-padding">
+      <section className="section-padding !pt-2 md:!pt-4">
         <div className="container-custom">
-          <div className="max-w-md mb-10 mx-auto">
+          <div className="max-w-md mb-8">
             <div className="relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
               <Input
