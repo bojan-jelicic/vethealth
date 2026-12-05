@@ -14,7 +14,6 @@ import { FEATURES } from "@/config/features";
 import AdminLayout from "@/components/admin/AdminLayout";
 import ScrollToTop from "@/components/ScrollToTop";
 import Index from "./pages/Index";
-import ServicesPage from "./pages/ServicesPage";
 import ServiceDetailsPage from "./pages/ServiceDetailsPage";
 import PetShopPage from "./pages/PetShopPage";
 import BlogPage from "./pages/BlogPage";
@@ -64,7 +63,7 @@ const App = () => (
               <Routes>
                 {/* Public Routes */}
                 <Route path="/" element={<Index />} />
-                <Route path="/services" element={<ServicesPage />} />
+                <Route path="/services" element={<Navigate to="/cjenovnik-usluga" replace />} />
                 <Route path="/services/:slug" element={<ServiceDetailsPage />} />
                 <Route path="/pet-shop" element={<FeatureRoute flag="publicPetShop"><PetShopPage /></FeatureRoute>} />
                 <Route path="/blog" element={<BlogPage />} />

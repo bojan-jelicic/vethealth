@@ -5,3 +5,4 @@
 - `public/_redirects` holds the Cloudflare Pages SPA fallback; keep it.
 - Use the shared versioned logo asset pointer for site and document logos; replacing its URL prevents stale images from reusing an older logo address.
 - Existing Lovable-hosted photo and logo pointers use absolute URLs on the published Lovable origin so external static hosting can load them; keep that origin publicly available while these assets depend on it.
+- SEO: every public page renders `<Seo>` with a builder from `src/config/seo.ts`; `seo-static.plugin.ts` (Vite build plugin) uses the same builders to write `dist/<route>.html` per page and regenerate `public/sitemap.xml` from `content.json` (do not hand-edit it). Why: the static host and link-preview crawlers do not run JavaScript, so per-page head tags must exist in the files. Keep the `<!--seo:start-->`/`<!--seo:end-->` markers and `data-rh="true"` on the tags between them in `index.html`; never write a build date into `<lastmod>`.

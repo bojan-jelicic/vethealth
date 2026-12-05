@@ -1,4 +1,5 @@
-import { Helmet } from 'react-helmet-async';
+import { Seo, useSeoStrings } from '@/components/Seo';
+import { servicesSeo } from '@/config/seo';
 import { Link } from 'react-router-dom';
 import { Layout } from '@/components/Layout';
 import { PageHero } from '@/components/PageHero';
@@ -77,17 +78,12 @@ const ServiceCategoryCard = ({ category }: { category: CategoryWithServices }) =
 const PriceListPage = () => {
   const { data: categories, isLoading, error } = useServicesWithCategories();
 
+  const seoStrings = useSeoStrings();
   const totalServices = categories?.reduce((sum, cat) => sum + cat.services.length, 0) || 0;
 
   return (
     <Layout>
-      <Helmet>
-        <title>Usluge | Veterinarska Ordinacija Banja Luka</title>
-        <meta
-          name="description"
-          content="Pregledajte veterinarske usluge VEThealth ambulante: pregledi, vakcinacije, hirurgija, laboratorija i druge usluge."
-        />
-      </Helmet>
+      <Seo seo={servicesSeo(seoStrings)} />
 
       <section className="pt-32 md:pt-36 pb-2">
         <div className="container-custom">

@@ -276,5 +276,23 @@
     "sun": "So",
     "closed": "Geschlossen",
     "hours": "Öffnungszeiten"
+  },
+  "seo": {
+    "homeTitle": "VEThealth – Tierarztpraxis Banja Luka",
+    "homeDescription": "Tierarztpraxis und Apotheke VEThealth in Banja Luka: Untersuchungen, Impfung, Chirurgie, Zahnmedizin, Labor und Ultraschall für Hunde und Katzen.",
+    "servicesTitle": "Unsere Leistungen",
+    "servicesDescription": "Tierärztliche Leistungen der VEThealth Praxis in Banja Luka: Untersuchungen, Impfung, Chirurgie, Zahnmedizin, Laboranalysen und Ultraschall.",
+    "aboutTitle": "Über uns",
+    "aboutDescription": "Lernen Sie das Team der VEThealth Praxis in Banja Luka kennen. 10 Jahre Erfahrung, seit 2016 an derselben Adresse.",
+    "blogTitle": "Blog und Ratgeber",
+    "blogDescription": "Nützliche Artikel und Tipps unserer Tierärzte zu Gesundheit, Pflege und Vorbeugung von Krankheiten bei Hunden und Katzen.",
+    "contactTitle": "Kontakt",
+    "contactDescription": "Kontaktieren Sie die Tierarztpraxis VEThealth in Banja Luka: Adresse, Telefon, Öffnungszeiten und Kontaktformular.",
+    "notFoundTitle": "Seite nicht gefunden"
+  },
+  "notFound": {
+    "title": "Seite nicht gefunden",
+    "text": "Die gesuchte Seite existiert nicht oder wurde verschoben.",
+    "back": "Zurück zur Startseite"
   }
 }
