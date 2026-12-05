@@ -276,5 +276,23 @@
     "sun": "Ned",
     "closed": "Ne radimo",
     "hours": "Radno vrijeme"
+  },
+  "seo": {
+    "homeTitle": "VEThealth – Veterinarska ambulanta Banja Luka",
+    "homeDescription": "Veterinarska ambulanta i apoteka VEThealth u Banjoj Luci: pregledi, vakcinacija, hirurgija, stomatologija, laboratorija i ultrazvuk za pse i mačke.",
+    "servicesTitle": "Naše usluge",
+    "servicesDescription": "Veterinarske usluge VEThealth ambulante u Banjoj Luci: pregledi, vakcinacija, hirurgija, stomatologija, laboratorijske analize i ultrazvuk.",
+    "aboutTitle": "O nama",
+    "aboutDescription": "Upoznajte tim VEThealth ambulante u Banjoj Luci. 10 godina iskustva, na istoj adresi od 2016. godine.",
+    "blogTitle": "Blog i savjeti",
+    "blogDescription": "Korisni članci i savjeti naših veterinara o zdravlju, njezi i prevenciji bolesti pasa i mačaka.",
+    "contactTitle": "Kontakt",
+    "contactDescription": "Kontaktirajte veterinarsku ambulantu VEThealth u Banjoj Luci: adresa, telefon, radno vrijeme i kontakt forma.",
+    "notFoundTitle": "Stranica nije pronađena"
+  },
+  "notFound": {
+    "title": "Stranica nije pronađena",
+    "text": "Stranica koju tražite ne postoji ili je premještena.",
+    "back": "Nazad na početnu"
   }
 }

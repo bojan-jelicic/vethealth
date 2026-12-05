@@ -276,5 +276,23 @@
     "sun": "Sun",
     "closed": "Closed",
     "hours": "Working hours"
+  },
+  "seo": {
+    "homeTitle": "VEThealth – Veterinary Clinic Banja Luka",
+    "homeDescription": "VEThealth veterinary clinic and pharmacy in Banja Luka: exams, vaccination, surgery, dentistry, laboratory and ultrasound for dogs and cats.",
+    "servicesTitle": "Our services",
+    "servicesDescription": "Veterinary services at VEThealth clinic in Banja Luka: exams, vaccination, surgery, dentistry, laboratory tests and ultrasound.",
+    "aboutTitle": "About us",
+    "aboutDescription": "Meet the VEThealth clinic team in Banja Luka. 10 years of experience, at the same address since 2016.",
+    "blogTitle": "Blog and advice",
+    "blogDescription": "Useful articles and advice from our veterinarians on the health, care and disease prevention of dogs and cats.",
+    "contactTitle": "Contact",
+    "contactDescription": "Contact VEThealth veterinary clinic in Banja Luka: address, phone, working hours and contact form.",
+    "notFoundTitle": "Page not found"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "The page you are looking for does not exist or has been moved.",
+    "back": "Back to home"
   }
 }

@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { Helmet } from 'react-helmet-async';
+import { Seo, useSeoStrings } from '@/components/Seo';
+import { blogSeo } from '@/config/seo';
 import { Calendar, Clock, Search, ArrowRight, User, Loader2 } from 'lucide-react';
 import { Layout } from '@/components/Layout';
 import { PageHero } from '@/components/PageHero';
@@ -29,6 +30,7 @@ const formatDate = (iso: string | null) => {
 
 const BlogPage = () => {
   const [searchQuery, setSearchQuery] = useState('');
+  const seoStrings = useSeoStrings();
 
   const { data: posts, isLoading } = useQuery({
     queryKey: ['public-blog-posts'],
@@ -53,10 +55,7 @@ const BlogPage = () => {
 
   return (
     <Layout>
-      <Helmet>
-        <title>Blog i savjeti | Veterinarska Ordinacija</title>
-        <meta name="description" content="Korisni članci i savjeti za brigu o vašim ljubimcima od naših veterinarskih stručnjaka." />
-      </Helmet>
+      <Seo seo={blogSeo(seoStrings)} />
 
       <PageHero
         title="Blog & Savjeti"

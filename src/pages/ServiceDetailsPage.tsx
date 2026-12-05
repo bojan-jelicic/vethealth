@@ -1,6 +1,7 @@
 import { useParams, Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { Helmet } from 'react-helmet-async';
+import { Seo, useSeoStrings } from '@/components/Seo';
+import { serviceSeo, pageTitle } from '@/config/seo';
 import { Loader2 } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { FEATURES } from '@/config/features';
@@ -66,6 +67,7 @@ const Block = ({ block }: { block: ServiceContentBlock }) => {
 const ServiceDetailsPage = () => {
   const { slug } = useParams<{ slug: string }>();
   const { data: service, isLoading } = useServiceBySlug(slug);
+  const seoStrings = useSeoStrings();
 
   if (isLoading) {
     return (
@@ -80,6 +82,7 @@ const ServiceDetailsPage = () => {
   if (!service) {
     return (
       <Layout>
+        <Seo seo={{ title: pageTitle('Usluga nije pronađena'), description: seoStrings.servicesDescription, noindex: true }} />
         <div className="min-h-[60vh] flex items-center justify-center">
           <div className="text-center">
             <h1 className="text-h2 text-foreground mb-4">Usluga nije pronađena</h1>
@@ -99,10 +102,7 @@ const ServiceDetailsPage = () => {
 
   return (
     <Layout>
-      <Helmet>
-        <title>{service.name} | Veterinarska Ordinacija</title>
-        {service.description && <meta name="description" content={service.description} />}
-      </Helmet>
+      <Seo seo={serviceSeo(seoStrings, service)} />
       <PageHero
         title={service.name}
         description={service.description || undefined}

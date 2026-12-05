@@ -1,6 +1,7 @@
 import { useParams, Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { Helmet } from 'react-helmet-async';
+import { Seo, useSeoStrings } from '@/components/Seo';
+import { blogPostSeo, pageTitle } from '@/config/seo';
 import { Calendar, Clock, User, Loader2, ArrowLeft } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { FEATURES } from '@/config/features';
@@ -18,6 +19,7 @@ const formatDate = (iso: string | null) => {
 
 const BlogPostPage = () => {
   const { slug } = useParams<{ slug: string }>();
+  const seoStrings = useSeoStrings();
 
   const { data: post, isLoading } = useQuery({
     queryKey: ['public-blog-post', slug],
@@ -48,6 +50,7 @@ const BlogPostPage = () => {
   if (!post) {
     return (
       <Layout>
+        <Seo seo={{ title: pageTitle('Članak nije pronađen'), description: seoStrings.blogDescription, noindex: true }} />
         <div className="min-h-[60vh] flex items-center justify-center">
           <div className="text-center">
             <h1 className="text-h2 text-foreground mb-4">Članak nije pronađen</h1>
@@ -66,10 +69,7 @@ const BlogPostPage = () => {
 
   return (
     <Layout>
-      <Helmet>
-        <title>{post.title} | Blog</title>
-        {post.excerpt && <meta name="description" content={post.excerpt} />}
-      </Helmet>
+      <Seo seo={blogPostSeo(seoStrings, post)} />
 
       <PageHero
         title={post.title}

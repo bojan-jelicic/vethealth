@@ -4,7 +4,8 @@ import bigl from '@/assets/photos/bigl-ulaz.jpg.asset.json';
 import lab from '@/assets/photos/laboratorija.jpg.asset.json';
 import { Award, Heart, Clock, CheckCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
+import { Seo, useSeoStrings } from '@/components/Seo';
+import { aboutSeo } from '@/config/seo';
 import { useTranslation } from 'react-i18next';
 import { Layout } from '@/components/Layout';
 import { PageHero } from '@/components/PageHero';
@@ -17,6 +18,7 @@ const teamMembers = [
 
 const AboutPage = () => {
   const { t } = useTranslation();
+  const seoStrings = useSeoStrings();
 
 
   const valueKeys = ['feature1', 'feature2', 'feature3', 'feature4', 'feature5', 'feature6'];
@@ -29,10 +31,7 @@ const AboutPage = () => {
 
   return (
     <Layout>
-      <Helmet>
-        <title>{t('aboutPage.seoTitle')}</title>
-        <meta name="description" content={t('aboutPage.seoDescription')} />
-      </Helmet>
+      <Seo seo={aboutSeo(seoStrings)} />
       <PageHero title={t('aboutPage.title')} description={t('aboutPage.description')} />
 
       {/* Our Story */}

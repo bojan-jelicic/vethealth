@@ -1,4 +1,5 @@
-import { Helmet } from 'react-helmet-async';
+import { Seo, useSeoStrings } from '@/components/Seo';
+import { contactSeo } from '@/config/seo';
 import { useTranslation } from 'react-i18next';
 import { Phone, Clock, AlertTriangle } from 'lucide-react';
 import { Layout } from '@/components/Layout';
@@ -8,6 +9,7 @@ import { useClinicSettings } from '@/hooks/useClinicSettings';
 
 const ContactPage = () => {
   const { t } = useTranslation();
+  const seoStrings = useSeoStrings();
   const { data: clinic } = useClinicSettings();
   const wh = clinic?.working_hours;
 
@@ -19,10 +21,7 @@ const ContactPage = () => {
 
   return (
     <Layout>
-      <Helmet>
-        <title>{t('contactPage.seoTitle')}</title>
-        <meta name="description" content={t('contactPage.seoDescription')} />
-      </Helmet>
+      <Seo seo={contactSeo(seoStrings)} />
       <PageHero title={t('contactPage.title')} description={t('contactPage.description')} />
 
       <section className="pt-8 pb-16 md:pt-10 md:pb-20">
