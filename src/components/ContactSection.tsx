@@ -5,7 +5,6 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { supabase } from '@/integrations/supabase/client';
-import { FEATURES } from '@/config/features';
 import { contactFormSchema, type ContactFormData } from '@/lib/validations';
 import { useClinicSettings, telLink, mailLink, mapsLink } from '@/hooks/useClinicSettings';
 
@@ -21,6 +20,7 @@ export const ContactSection = ({ variant = 'plain' }: ContactSectionProps) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const [website, setWebsite] = useState('');
 
   useEffect(() => {
     if (submitSuccess) { const t = setTimeout(() => setSubmitSuccess(false), 7000); return () => clearTimeout(t); }
@@ -49,19 +49,11 @@ export const ContactSection = ({ variant = 'plain' }: ContactSectionProps) => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmitting) return;
     setSubmitSuccess(false);
     setSubmitError(null);
     if (!validateForm()) return;
     setIsSubmitting(true);
-    if (FEATURES.staticMode) {
-      // Static site: open the visitor's email app with the message pre-filled.
-      const to = clinic?.email || 'info@vethealth.ba';
-      const body = `${formData.message.trim()}\n\n${formData.name.trim()}\n${formData.email.trim()}${formData.phone?.trim() ? '\n' + formData.phone.trim() : ''}`;
-      window.location.href = `mailto:${to}?subject=${encodeURIComponent(formData.subject.trim())}&body=${encodeURIComponent(body)}`;
-      setIsSubmitting(false);
-      setSubmitSuccess(true);
-      return;
-    }
     try {
       const { data, error } = await supabase.functions.invoke('contact-form', {
         body: {
@@ -70,10 +62,11 @@ export const ContactSection = ({ variant = 'plain' }: ContactSectionProps) => {
           phone: formData.phone?.trim() || undefined,
           subject: formData.subject.trim(),
           message: formData.message.trim(),
+          website,
         },
       });
       if (error) { setSubmitError(t('contactPage.genericError')); return; }
-      if (data?.error) { setSubmitError(data.error); return; }
+      if (data?.error || data?.success !== true) { setSubmitError(t('contactPage.genericError')); return; }
       setSubmitSuccess(true);
       setFormData({ name: '', email: '', phone: '', subject: '', message: '' });
     } catch {
@@ -149,6 +142,10 @@ export const ContactSection = ({ variant = 'plain' }: ContactSectionProps) => {
           )}
 
           <form onSubmit={handleSubmit} className="space-y-6">
+            <div hidden aria-hidden="true">
+              <label htmlFor="cs-website">Website</label>
+              <input id="cs-website" name="website" tabIndex={-1} autoComplete="off" value={website} onChange={e => setWebsite(e.target.value)} />
+            </div>
             <div className="grid sm:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <label htmlFor="cs-name" className="text-small font-medium text-foreground">{t('contactPage.nameLabel')} *</label>
